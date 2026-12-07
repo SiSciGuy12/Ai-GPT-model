@@ -13,6 +13,7 @@ A zero-dependency, pure-Python statistical language model that combines **n-gram
 - [Usage & Interactive Commands](#usage--interactive-commands)
 - [Configuration & Tuning](#configuration--tuning)
 - [How It Works](#how-it-works)
+- [Changelog](#changelog)
 - [License](#license)
 
 ---
@@ -125,6 +126,27 @@ You can adjust the model's behavior by editing the constants at the top of `ai.p
 3. **Topic-Steered Sampling:** During generation, `SemanticPredictor` backs off from `CONTEXT_SIZE` down to unigrams, boosts candidates whose meaning vectors align with the active `TOPIC_MEMORY` via cosine similarity, and samples using temperature scaling.
 
 ---
+
+## Changelog
+### v1.0.1
+#### Added
+- Added this README file
+- Added a License file
+- Added a Placeholder training data (its not good or enough data. replace it)
+### v1.0.0
+#### Added
+- Initial release of `SemanticPredictor` in `ai.py` using only the Python Standard Library.
+- Dual-layer learning combining variable-length n-gram grammar chains (`CONTEXT_SIZE`) and inverse-distance co-occurrence semantic vectors (`SEMANTIC_WINDOW`).
+- Interactive CLI with `/file`, `/folder`, `/prompt`, `/gen`, `/cont`, `/meaning`, `/save`, `/reset`, and `/quit` commands.
+- Automatic Project Gutenberg header/footer stripping and SHA-256 duplicate file detection.
+- Compressed persistent storage via `brain.json.gz` with top-40 neighbor pruning.
+- Configurable generation controls (`TOPIC_BOOST`, `CREATIVITY`, `MIN_CHOICES`, `MAX_WORDS`, `MIN_WORDS_BEFORE_STOP`, `TOPIC_MEMORY`).
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
 
 ## License
 
